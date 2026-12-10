@@ -88,6 +88,12 @@ for each class file.
     // Generate an Add to Google Wallet link that references existing pass object(s)
     demo.CreateJWTExistingObjects("issuer_id");
 
+    // Validate a signed JWT
+    demo.ValidateJwt("signed_jwt");
+
+    // Validate an unsigned JSON payload
+    demo.ValidateJson("pass_json");
+
     // Create pass objects in batch
     demo.BatchCreateObjects("issuer_id", "class_suffix");
     ```

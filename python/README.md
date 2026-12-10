@@ -120,6 +120,12 @@ for each class file.
     # that references existing pass classes and objects
     demo.create_jwt_existing_objects(issuer_id='issuer_id')
 
+    # Validate a signed JWT
+    demo.validate_jwt(token='signed_jwt')
+
+    # Validate an unsigned JSON payload
+    demo.validate_json(pass_json='pass_json')
+
     # Create pass objects in batch
     demo.batch_create_objects(issuer_id='issuer_id',
                               class_suffix='class_suffix')

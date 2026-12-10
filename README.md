@@ -23,4 +23,5 @@ Each sample demonstrates the following:
 *   Adding messages to a pass object
 *   Expiring a pass object
 *   Creating a signed JWT and a "Add to Google Wallet" URL
+*   Validating a signed JWT or unsigned JSON pass payload
 *   Performing batch API calls to improve performance
