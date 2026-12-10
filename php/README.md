@@ -89,6 +89,12 @@ for each class file.
     // Generate an Add to Google Wallet link that references existing pass object(s)
     $demo->createJWTExistingObjects($issuerId);
 
+    // Validate a signed JWT
+    $demo->validateJwt('signed_jwt');
+
+    // Validate an unsigned JSON payload
+    $demo->validateJson('pass_json');
+
     // Create pass objects in batch
     $demo->batchCreateObjects($issuerId, 'class_suffix');
     ```

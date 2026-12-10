@@ -39,6 +39,9 @@ use Google\Service\Walletobjects\Image;
 use Google\Service\Walletobjects\Message;
 use Google\Service\Walletobjects\AddMessageRequest;
 use Google\Service\Walletobjects\Uri;
+use Google\Service\Walletobjects\JsonResource;
+use Google\Service\Walletobjects\JwtResource;
+use Google\Service\Walletobjects\JwtValidateRequest;
 // [END imports]
 
 /** Demo class for creating and managing Offers in Google Wallet. */
@@ -818,6 +821,63 @@ class DemoOffer
     return "https://pay.google.com/gp/v/save/{$token}";
   }
   // [END jwtExisting]
+
+  // [START validateJwt]
+  /**
+   * Validate a signed JWT representing a pass.
+   *
+   * @param string $token A signed JWT string representing a pass.
+   *
+   * @return bool True if the JWT is valid, false otherwise.
+   */
+  public function validateJwt(string $token): bool
+  {
+    $request = new JwtValidateRequest([
+      'jwtResource' => new JwtResource([
+        'jwt' => $token
+      ])
+    ]);
+
+    try {
+      $this->service->jwt->validate($request);
+      print "JWT is valid!\n";
+      return true;
+    } catch (Google\Service\Exception $ex) {
+      print "JWT validation failed\n";
+      print $ex->getMessage() . "\n";
+      return false;
+    }
+  }
+  // [END validateJwt]
+
+  // [START validateJson]
+  /**
+   * Validate an unsigned JSON string representing a pass.
+   *
+   * @param string $json A JSON string representing either the full unencoded
+   *     JWT or just the payload field containing the pass classes and objects.
+   *
+   * @return bool True if the JSON is valid, false otherwise.
+   */
+  public function validateJson(string $json): bool
+  {
+    $request = new JwtValidateRequest([
+      'jsonResource' => new JsonResource([
+        'json' => $json
+      ])
+    ]);
+
+    try {
+      $this->service->jwt->validate($request);
+      print "JSON is valid!\n";
+      return true;
+    } catch (Google\Service\Exception $ex) {
+      print "JSON validation failed\n";
+      print $ex->getMessage() . "\n";
+      return false;
+    }
+  }
+  // [END validateJson]
 
   // [START batch]
   /**

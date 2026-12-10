@@ -777,6 +777,53 @@ public class DemoOffer {
   }
   // [END jwtExisting]
 
+  // [START validateJwt]
+  /**
+   * Validate a signed JWT representing a pass.
+   *
+   * @param jwt A signed JWT string representing a pass.
+   * @return True if the JWT is valid, false otherwise.
+   */
+  public boolean validateJwt(String jwt) throws IOException {
+    JwtValidateRequest request =
+        new JwtValidateRequest().setJwtResource(new JwtResource().setJwt(jwt));
+
+    try {
+      service.jwt().validate(request).execute();
+      System.out.println("JWT is valid!");
+      return true;
+    } catch (GoogleJsonResponseException ex) {
+      System.out.println("JWT validation failed");
+      System.out.println(ex.getDetails() != null ? ex.getDetails().getMessage() : ex.getMessage());
+      return false;
+    }
+  }
+  // [END validateJwt]
+
+  // [START validateJson]
+  /**
+   * Validate an unsigned JSON string representing a pass.
+   *
+   * @param json A JSON string representing either the full unencoded JWT or just the payload field
+   *     containing the pass classes and objects.
+   * @return True if the JSON is valid, false otherwise.
+   */
+  public boolean validateJson(String json) throws IOException {
+    JwtValidateRequest request =
+        new JwtValidateRequest().setJsonResource(new JsonResource().setJson(json));
+
+    try {
+      service.jwt().validate(request).execute();
+      System.out.println("JSON is valid!");
+      return true;
+    } catch (GoogleJsonResponseException ex) {
+      System.out.println("JSON validation failed");
+      System.out.println(ex.getDetails() != null ? ex.getDetails().getMessage() : ex.getMessage());
+      return false;
+    }
+  }
+  // [END validateJson]
+
   // [START batch]
   /**
    * Batch create Google Wallet objects from an existing class.

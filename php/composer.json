@@ -3,7 +3,7 @@
     "google/auth": "^1.42.0",
     "guzzlehttp/guzzle": "*",
     "google/apiclient": "^2.15",
-    "google/apiclient-services": "~0.300"
+    "google/apiclient-services": "^0.468"
   },
   "scripts": {
     "pre-autoload-dump": "Google\\Task\\Composer::cleanup"

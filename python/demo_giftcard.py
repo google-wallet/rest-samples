@@ -722,6 +722,52 @@ class DemoGiftCard:
 
     # [END jwtExisting]
 
+    # [START validateJwt]
+    def validate_jwt(self, token: str) -> bool:
+        """Validate a signed JWT representing a pass.
+
+        Args:
+            token (str): A signed JWT string representing a pass.
+
+        Returns:
+            True if the JWT is valid, False otherwise.
+        """
+        try:
+            self.client.jwt().validate(
+                body={'jwtResource': {'jwt': token}}).execute()
+            print('JWT is valid!')
+            return True
+        except HttpError as e:
+            print('JWT validation failed')
+            print(e.error_details or e)
+            return False
+
+    # [END validateJwt]
+
+    # [START validateJson]
+    def validate_json(self, pass_json: str) -> bool:
+        """Validate an unsigned JSON string representing a pass.
+
+        Args:
+            pass_json (str): A JSON string representing either the full
+                unencoded JWT or just the payload field containing the pass
+                classes and objects.
+
+        Returns:
+            True if the JSON is valid, False otherwise.
+        """
+        try:
+            self.client.jwt().validate(
+                body={'jsonResource': {'json': pass_json}}).execute()
+            print('JSON is valid!')
+            return True
+        except HttpError as e:
+            print('JSON validation failed')
+            print(e.error_details or e)
+            return False
+
+    # [END validateJson]
+
     # [START batch]
     def batch_create_objects(self, issuer_id: str, class_suffix: str):
         """Batch create Google Wallet objects from an existing class.
