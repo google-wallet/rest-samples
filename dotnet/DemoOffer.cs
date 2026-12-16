@@ -1030,6 +1030,82 @@ class DemoOffer
   }
   // [END jwtExisting]
 
+  // [START validateJwt]
+  /// <summary>
+  /// Validate a signed JWT representing a pass.
+  /// </summary>
+  /// <param name="jwt">A signed JWT string representing a pass.</param>
+  /// <returns>True if the JWT is valid, false otherwise.</returns>
+  public bool ValidateJwt(string jwt)
+  {
+    JwtValidateRequest request = new JwtValidateRequest
+    {
+      JwtResource = new Google.Apis.Walletobjects.v1.Data.JwtResource
+      {
+        Jwt = jwt
+      }
+    };
+
+    Stream responseStream = service.Jwt
+        .Validate(request)
+        .ExecuteAsStream();
+
+    StreamReader responseReader = new StreamReader(responseStream);
+    string responseBody = responseReader.ReadToEnd();
+    JObject jsonResponse = string.IsNullOrWhiteSpace(responseBody)
+        ? new JObject()
+        : JObject.Parse(responseBody);
+
+    if (jsonResponse.ContainsKey("error"))
+    {
+      Console.WriteLine("JWT validation failed");
+      Console.WriteLine(jsonResponse.ToString());
+      return false;
+    }
+
+    Console.WriteLine("JWT is valid!");
+    return true;
+  }
+  // [END validateJwt]
+
+  // [START validateJson]
+  /// <summary>
+  /// Validate an unsigned JSON string representing a pass.
+  /// </summary>
+  /// <param name="json">A JSON string representing either the full unencoded JWT or just the payload field containing the pass classes and objects.</param>
+  /// <returns>True if the JSON is valid, false otherwise.</returns>
+  public bool ValidateJson(string json)
+  {
+    JwtValidateRequest request = new JwtValidateRequest
+    {
+      JsonResource = new JsonResource
+      {
+        Json = json
+      }
+    };
+
+    Stream responseStream = service.Jwt
+        .Validate(request)
+        .ExecuteAsStream();
+
+    StreamReader responseReader = new StreamReader(responseStream);
+    string responseBody = responseReader.ReadToEnd();
+    JObject jsonResponse = string.IsNullOrWhiteSpace(responseBody)
+        ? new JObject()
+        : JObject.Parse(responseBody);
+
+    if (jsonResponse.ContainsKey("error"))
+    {
+      Console.WriteLine("JSON validation failed");
+      Console.WriteLine(jsonResponse.ToString());
+      return false;
+    }
+
+    Console.WriteLine("JSON is valid!");
+    return true;
+  }
+  // [END validateJson]
+
   // [START batch]
   /// <summary>
   /// Batch create Google Wallet objects from an existing class.

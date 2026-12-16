@@ -73,6 +73,12 @@ the code files to set the values directly.
     // that references existing pass classes and objects
     d.createJwtExistingObjects(issuerId)
 
+    // Validate a signed JWT
+    d.validateJwt("signed_jwt")
+
+    // Validate an unsigned JSON payload
+    d.validateJson("pass_json")
+
     // Create pass objects in batch
     d.batchCreateObjects(issuerId, classSuffix)
     ```

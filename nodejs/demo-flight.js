@@ -819,6 +819,61 @@ class DemoFlight {
   }
   // [END jwtExisting]
 
+  // [START validateJwt]
+  /**
+   * Validate a signed JWT representing a pass.
+   *
+   * @param {string} token A signed JWT string representing a pass.
+   *
+   * @returns {Promise<boolean>} True if the JWT is valid, false otherwise.
+   */
+  async validateJwt(token) {
+    try {
+      await this.client.jwt.validate({
+        requestBody: {
+          jwtResource: {
+            jwt: token
+          }
+        }
+      });
+      console.log('JWT is valid!');
+      return true;
+    } catch (err) {
+      console.log('JWT validation failed');
+      console.log(err.response ? err.response.data : err.message);
+      return false;
+    }
+  }
+  // [END validateJwt]
+
+  // [START validateJson]
+  /**
+   * Validate an unsigned JSON string representing a pass.
+   *
+   * @param {string} json A JSON string representing either the full unencoded
+   *     JWT or just the payload field containing the pass classes and objects.
+   *
+   * @returns {Promise<boolean>} True if the JSON is valid, false otherwise.
+   */
+  async validateJson(json) {
+    try {
+      await this.client.jwt.validate({
+        requestBody: {
+          jsonResource: {
+            json: json
+          }
+        }
+      });
+      console.log('JSON is valid!');
+      return true;
+    } catch (err) {
+      console.log('JSON validation failed');
+      console.log(err.response ? err.response.data : err.message);
+      return false;
+    }
+  }
+  // [END validateJson]
+
   // [START batch]
   /**
    * Batch create Google Wallet objects from an existing class.

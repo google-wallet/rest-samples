@@ -38,10 +38,19 @@ async function main() {
   demo.expireObject(issuer_id, object_suffix);
 
   // Generate an Add to Google Wallet link that creates a new pass class and object
-  demo.createJwtNewObjects(issuer_id, class_suffix, object_suffix);
+  const saveUrl = demo.createJwtNewObjects(issuer_id, class_suffix, object_suffix);
 
   // Generate an Add to Google Wallet link that references existing pass object(s)
   demo.createJwtExistingObjects(issuer_id);
+
+  // Validate a signed JWT
+  const token = saveUrl.replace('https://pay.google.com/gp/v/save/', '');
+  await demo.validateJwt(token);
+
+  // Validate an unsigned JSON payload
+  await demo.validateJson(JSON.stringify({
+    eventTicketObjects: [{ id: `${issuer_id}.${object_suffix}` }]
+  }));
 
   // // Create pass objects in batch
   demo.batchCreateObjects(issuer_id, class_suffix);

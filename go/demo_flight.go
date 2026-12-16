@@ -287,6 +287,44 @@ func (d *demoFlight) createJwtExistingObjects(issuerId string, classSuffix strin
 
 // [END jwtExisting]
 
+// [START validateJwt]
+// Validate a signed JWT representing a pass.
+func (d *demoFlight) validateJwt(token string) error {
+	req := &walletobjects.JwtValidateRequest{
+		JwtResource: &walletobjects.JwtResource{
+			Jwt: token,
+		},
+	}
+	_, err := d.service.Jwt.Validate(req).Do()
+	if err != nil {
+		fmt.Printf("JWT validation failed: %v\n", err)
+		return err
+	}
+	fmt.Println("JWT is valid!")
+	return nil
+}
+
+// [END validateJwt]
+
+// [START validateJson]
+// Validate an unsigned JSON string representing a pass.
+func (d *demoFlight) validateJson(passJson string) error {
+	req := &walletobjects.JwtValidateRequest{
+		JsonResource: &walletobjects.JsonResource{
+			Json: passJson,
+		},
+	}
+	_, err := d.service.Jwt.Validate(req).Do()
+	if err != nil {
+		fmt.Printf("JSON validation failed: %v\n", err)
+		return err
+	}
+	fmt.Println("JSON is valid!")
+	return nil
+}
+
+// [END validateJson]
+
 // [START batch]
 // Batch create Google Wallet objects from an existing class.
 func (d *demoFlight) batchCreateObjects(issuerId, classSuffix string) {
@@ -338,5 +376,16 @@ func main() {
 	d.expireObject(issuerId, objectSuffix)
 	d.createJwtNewObjects(issuerId, classSuffix, objectSuffix)
 	d.createJwtExistingObjects(issuerId, classSuffix, objectSuffix)
+	passJson := fmt.Sprintf(`{"flightObjects":[{"id":"%s.%s"}]}`, issuerId, objectSuffix)
+	d.validateJson(passJson)
+	key, _ := jwt.ParseRSAPrivateKeyFromPEM(d.credentials.PrivateKey)
+	token, _ := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.MapClaims{
+		"iss":     d.credentials.Email,
+		"aud":     "google",
+		"origins": []string{"www.example.com"},
+		"typ":     "savetowallet",
+		"payload": map[string]any{"flightObjects": []map[string]string{{"id": fmt.Sprintf("%s.%s", issuerId, objectSuffix)}}},
+	}).SignedString(key)
+	d.validateJwt(token)
 	d.batchCreateObjects(issuerId, classSuffix)
 }

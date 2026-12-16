@@ -1,3 +1,4 @@
+import json
 import os
 
 from demo_eventticket import DemoEventTicket
@@ -49,13 +50,22 @@ if __name__ == "__main__":
 
     # Create an "Add to Google Wallet" link
     # that generates a new pass class and object
-    demo.create_jwt_new_objects(issuer_id=issuer_id,
-                                class_suffix=class_suffix,
-                                object_suffix=object_suffix)
+    save_url = demo.create_jwt_new_objects(issuer_id=issuer_id,
+                                           class_suffix=class_suffix,
+                                           object_suffix=object_suffix)
 
     # Create an "Add to Google Wallet" link
     # that references existing pass classes and objects
     demo.create_jwt_existing_objects(issuer_id=issuer_id)
+
+    # Validate a signed JWT
+    token = save_url.removeprefix('https://pay.google.com/gp/v/save/')
+    demo.validate_jwt(token=token)
+
+    # Validate an unsigned JSON payload
+    demo.validate_json(pass_json=json.dumps({
+        'transitObjects': [{'id': f'{issuer_id}.{object_suffix}'}]
+    }))
 
     # Create pass objects in batch
     demo.batch_create_objects(issuer_id=issuer_id,
